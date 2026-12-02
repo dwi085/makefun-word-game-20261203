@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordfall — catch the letters, spell the words</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-box"><span class="hud-label">SCORE</span><span id="score">0</span></div>
+    <div class="hud-box"><span class="hud-label">COMBO</span><span id="combo">×1</span></div>
+    <div class="hud-box"><span class="hud-label">LIVES</span><span id="lives">♥♥♥</span></div>
+    <div class="hud-box"><span class="hud-label">BEST WORD</span><span id="best">—</span></div>
+  </header>
+
+  <main id="board" aria-label="Wordfall board: seven columns of falling letters"></main>
+
+  <section id="playbar">
+    <div id="typed" aria-live="polite"><span id="typed-word"></span><span id="caret">▌</span></div>
+    <div id="message" role="status">Type letters, press ENTER to score the word.</div>
+    <div id="word-hint">Words use letters on the board — each tile once. ★ is wild: any letter you need.</div>
+  </section>
+
+  <section id="start-screen" class="overlay">
+    <h1>WORDFALL</h1>
+    <p class="tagline">Letters rain down. Catch them with words before the columns fill up.</p>
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li><strong>Type letters</strong> on your keyboard to spell a word from the tiles on the board. Each tile can be used once.</li>
+        <li><strong>Press ENTER</strong> to score it. Longer words score much more, and every word in a row raises your combo (up to ×5).</li>
+        <li><strong>★ wild tile:</strong> one golden tile per round counts as any letter you need.</li>
+        <li><strong>Don't let a column fill up:</strong> a full column costs a life. Three lives, then the round ends.</li>
+      </ol>
+      <p class="controls"><strong>Controls:</strong> type letters A–Z · <strong>Backspace</strong> undo a letter · <strong>Enter</strong> score the word · <strong>R</strong> restart · mouse: click a tile to add its letter.</p>
+      <p class="twist"><strong>The twist:</strong> the board is the dictionary — you don't pick letters from a rack, you rescue them from the rain. A word you can't finish is a tile you lose.</p>
+    </div>
+    <button id="start-btn" type="button">▶ START PLAYING</button>
+    <p class="foot">No install, no network — just you and the rain.</p>
+  </section>
+
+  <section id="end-screen" class="overlay hidden">
+    <h1>ROUND OVER</h1>
+    <p class="tagline">The columns filled up. Here's how the rain treated you:</p>
+    <div class="results">
+      <div><span class="hud-label">FINAL SCORE</span><span id="final-score">0</span></div>
+      <div><span class="hud-label">WORDS SCORED</span><span id="final-words">0</span></div>
+      <div><span class="hud-label">BEST WORD</span><span id="final-best">—</span></div>
+      <div><span class="hud-label">LONGEST COMBO</span><span id="final-combo">×1</span></div>
+    </div>
+    <button id="again-btn" type="button">↻ PLAY AGAIN (R)</button>
+  </section>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
